@@ -3,6 +3,8 @@
 //   General Pueyrredón, descargado una vez y filtrado localmente.
 // - Calle + altura: Photon (photon.komoot.io, datos © OpenStreetMap), que ubica la
 //   altura con precisión. Si no encuentra, respaldo con Georef /direcciones.
+// - Último respaldo: Google Geocoding vía el back (/api/geo/geocode), solo si
+//   Photon y Georef fallan. La key de Google queda en el servidor.
 
 const GEOREF = 'https://apis.datos.gob.ar/georef/api/v2.0';
 const PROVINCIA = '06'; // Buenos Aires
@@ -11,6 +13,7 @@ const CACHE_KEY = 'georef_calles_gral_pueyrredon_v3';
 const PHOTON = 'https://photon.komoot.io/api/';
 const MDP_BBOX = '-57.75,-38.15,-57.45,-37.85';
 const CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 7 días
+const BACK = 'https://cooperativaback.up.railway.app'; // mismo back que redux/actions
 
 export const normalizarTexto = (s) =>
     (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
@@ -208,6 +211,35 @@ const buscarPhoton = async (texto, signal) => {
         });
 };
 
+
+// Último respaldo: Google Geocoding a través del back
+const buscarGoogle = async (texto, signal) => {
+    const { calle, altura } = separarAltura(texto);
+    if (!altura || calle.length < 2) return [];
+    const params = new URLSearchParams({ direccion: `${calle} ${altura}` });
+    const res = await fetch(`${BACK}/api/geo/geocode?${params}`, { signal });
+    if (!res.ok) throw new Error(`Google (back) ${res.status}`);
+    const data = await res.json();
+    const vistos = new Set();
+    return (data.resultados || [])
+        .map((r) => ({
+            tipo: 'direccion',
+            calle: { nombre: r.calle },
+            altura: r.altura,
+            localidad: r.localidad,
+            latitude: r.latitude,
+            longitude: r.longitude,
+            label: `${r.calle} ${r.altura}`,
+            detalle: `${r.localidad}, Buenos Aires`,
+        }))
+        .filter((o) => {
+            const k = `${normalizarTexto(o.label)}|${normalizarTexto(o.localidad)}`;
+            if (vistos.has(k)) return false;
+            vistos.add(k);
+            return true;
+        });
+};
+
 // Sugerencias de direcciones completas (calle + altura) para el autocompletado
 export const buscarDirecciones = async (texto, signal) => {
     try {
@@ -217,10 +249,17 @@ export const buscarDirecciones = async (texto, signal) => {
         if (e.name === 'AbortError') throw e;
         console.warn('Photon no disponible, uso Georef:', e);
     }
-    return buscarGeoref(texto, signal);
+    try {
+        const georef = await buscarGeoref(texto, signal);
+        if (georef.length) return georef;
+    } catch (e) {
+        if (e.name === 'AbortError') throw e;
+        console.warn('Georef no disponible, uso Google:', e);
+    }
+    return buscarGoogle(texto, signal);
 };
 
-// Coordenadas de calle + altura. Devuelve null si Georef no puede ubicarla.
+// Coordenadas de calle + altura. Devuelve null si no se puede ubicar (Georef, o Google si Georef está caído).
 export const geocodificarDireccion = async ({ calle, altura, latitude, longitude }) => {
     if (latitude && longitude) {
         return { latitude, longitude, calle: calle.nombre, altura: Number(altura) };
@@ -231,10 +270,19 @@ export const geocodificarDireccion = async ({ calle, altura, latitude, longitude
         departamento: DEPARTAMENTO,
         max: '1',
     });
-    const res = await fetch(`${GEOREF}/direcciones?${params}`);
-    if (!res.ok) throw new Error(`Georef /direcciones ${res.status}`);
-    const data = await res.json();
-    const d = data.direcciones?.[0];
+    let d;
+    try {
+        const res = await fetch(`${GEOREF}/direcciones?${params}`);
+        if (!res.ok) throw new Error(`Georef /direcciones ${res.status}`);
+        const data = await res.json();
+        d = data.direcciones?.[0];
+    } catch (e) {
+        // Georef caído: respaldo con Google (vía back)
+        console.warn('Georef no disponible, uso Google:', e);
+        const [g] = await buscarGoogle(`${calle.nombre} ${altura}`);
+        if (!g || normalizarTexto(formatearCalle(g.calle.nombre)) !== normalizarTexto(formatearCalle(calle.nombre))) return null;
+        return { latitude: g.latitude, longitude: g.longitude, calle: g.calle.nombre, altura: Number(g.altura) };
+    }
 
     if (!d?.ubicacion?.lat || !d?.ubicacion?.lon) return null;
     if (d.calle?.nombre && normalizarTexto(d.calle.nombre) !== normalizarTexto(calle.nombre)) return null;

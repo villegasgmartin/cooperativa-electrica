@@ -137,8 +137,8 @@ const DireccionInput = ({ value, onChange, error, helperText, textFieldSx, label
                     placeholder="Ej: Falucho 3212"
                     variant="outlined"
                     id="direccion"
-                    error={error || errorCarga}
-                    helperText={errorCarga ? 'No se pudo cargar el listado de calles. Recargá la página.' : helperText}
+                    error={error}
+                    helperText={errorCarga && !helperText ? 'Escribí la calle y la altura completas (ej: Falucho 3212)' : helperText}
                     sx={textFieldSx}
                     InputProps={{
                         ...params.InputProps,
