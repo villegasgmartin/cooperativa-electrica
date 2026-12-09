@@ -15,6 +15,31 @@ const MDP_BBOX = '-57.75,-38.15,-57.45,-37.85';
 const CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 7 días
 const BACK = 'https://cooperativaback.up.railway.app'; // mismo back que redux/actions
 
+// --- Timeouts y proveedores caídos ---
+// Si un proveedor no responde (cuelga sin error), cortamos a los TIMEOUT_MS y
+// lo salteamos un rato para que el respaldo responda rápido.
+const TIMEOUT_MS = 4000;
+const PAUSA_CAIDO = 5 * 60 * 1000;
+const caidos = {};
+const estaCaido = (prov) => caidos[prov] && Date.now() - caidos[prov] < PAUSA_CAIDO;
+const marcarCaido = (prov) => { caidos[prov] = Date.now(); };
+
+const fetchConTimeout = (url, signal, ms = TIMEOUT_MS) => {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    const onAbort = () => ctrl.abort();
+    signal?.addEventListener('abort', onAbort);
+    return fetch(url, { signal: ctrl.signal })
+        .catch((e) => {
+            if (signal?.aborted) throw e; // lo canceló el usuario (siguió tipeando)
+            throw new Error(e.name === 'AbortError' ? `Timeout ${url.split('?')[0]}` : e.message);
+        })
+        .finally(() => {
+            clearTimeout(t);
+            signal?.removeEventListener('abort', onAbort);
+        });
+};
+
 export const normalizarTexto = (s) =>
     (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
 
@@ -46,7 +71,7 @@ const buscarGeoref = async (texto, signal) => {
         departamento: DEPARTAMENTO,
         max: '6',
     });
-    const res = await fetch(`${GEOREF}/direcciones?${params}`, { signal });
+    const res = await fetchConTimeout(`${GEOREF}/direcciones?${params}`, signal);
     if (!res.ok) throw new Error(`Georef /direcciones ${res.status}`);
     const data = await res.json();
     const vistos = new Set();
@@ -109,10 +134,10 @@ const descargarCalles = async () => {
             max: '5000',
             inicio: String(inicio),
         });
-        let res = await fetch(`${GEOREF}/calles?${params}`);
+        let res = await fetchConTimeout(`${GEOREF}/calles?${params}`, undefined, 10000);
         if (!res.ok && params.get('campos').includes('localidad')) {
             params.set('campos', 'id,nombre,categoria');
-            res = await fetch(`${GEOREF}/calles?${params}`);
+            res = await fetchConTimeout(`${GEOREF}/calles?${params}`, undefined, 10000);
         }
         if (!res.ok) throw new Error(`Georef /calles ${res.status}`);
         const data = await res.json();
@@ -179,7 +204,7 @@ const buscarPhoton = async (texto, signal) => {
         bbox: MDP_BBOX,
         limit: '6',
     });
-    const res = await fetch(`${PHOTON}?${params}`, { signal });
+    const res = await fetchConTimeout(`${PHOTON}?${params}`, signal);
     if (!res.ok) throw new Error(`Photon ${res.status}`);
     const data = await res.json();
     const vistos = new Set();
@@ -217,7 +242,7 @@ const buscarGoogle = async (texto, signal) => {
     const { calle, altura } = separarAltura(texto);
     if (!altura || calle.length < 2) return [];
     const params = new URLSearchParams({ direccion: `${calle} ${altura}` });
-    const res = await fetch(`${BACK}/api/geo/geocode?${params}`, { signal });
+    const res = await fetchConTimeout(`${BACK}/api/geo/geocode?${params}`, signal, 8000);
     if (!res.ok) throw new Error(`Google (back) ${res.status}`);
     const data = await res.json();
     const vistos = new Set();
@@ -242,19 +267,25 @@ const buscarGoogle = async (texto, signal) => {
 
 // Sugerencias de direcciones completas (calle + altura) para el autocompletado
 export const buscarDirecciones = async (texto, signal) => {
-    try {
-        const photon = await buscarPhoton(texto, signal);
-        if (photon.length) return photon;
-    } catch (e) {
-        if (e.name === 'AbortError') throw e;
-        console.warn('Photon no disponible, uso Georef:', e);
+    if (!estaCaido('photon')) {
+        try {
+            const photon = await buscarPhoton(texto, signal);
+            if (photon.length) return photon;
+        } catch (e) {
+            if (signal?.aborted) throw e;
+            marcarCaido('photon');
+            console.warn('Photon no disponible, uso Georef:', e);
+        }
     }
-    try {
-        const georef = await buscarGeoref(texto, signal);
-        if (georef.length) return georef;
-    } catch (e) {
-        if (e.name === 'AbortError') throw e;
-        console.warn('Georef no disponible, uso Google:', e);
+    if (!estaCaido('georef')) {
+        try {
+            const georef = await buscarGeoref(texto, signal);
+            if (georef.length) return georef;
+        } catch (e) {
+            if (signal?.aborted) throw e;
+            marcarCaido('georef');
+            console.warn('Georef no disponible, uso Google:', e);
+        }
     }
     return buscarGoogle(texto, signal);
 };
@@ -272,12 +303,14 @@ export const geocodificarDireccion = async ({ calle, altura, latitude, longitude
     });
     let d;
     try {
-        const res = await fetch(`${GEOREF}/direcciones?${params}`);
+        if (estaCaido('georef')) throw new Error('Georef marcado como caído');
+        const res = await fetchConTimeout(`${GEOREF}/direcciones?${params}`);
         if (!res.ok) throw new Error(`Georef /direcciones ${res.status}`);
         const data = await res.json();
         d = data.direcciones?.[0];
     } catch (e) {
         // Georef caído: respaldo con Google (vía back)
+        marcarCaido('georef');
         console.warn('Georef no disponible, uso Google:', e);
         const [g] = await buscarGoogle(`${calle.nombre} ${altura}`);
         if (!g || normalizarTexto(formatearCalle(g.calle.nombre)) !== normalizarTexto(formatearCalle(calle.nombre))) return null;
