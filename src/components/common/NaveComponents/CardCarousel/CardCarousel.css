@@ -5,31 +5,34 @@ padding: 20px 0;
 position: relative;
 }
 
-/* Flechas de navegación */
+/* Flechas de navegación (posición y tamaño por variables de Swiper,
+   que tienen selectores más específicos que los nuestros) */
+.swiper {
+    --swiper-navigation-size: 44px;
+    /* Desktop: en el hueco entre la card central y las laterales.
+       slide = (100% - 40px) / 3 ; las laterales están escaladas a 0.8 */
+    --swiper-navigation-sides-offset: calc((100% - 40px) / 3 * 0.95 + 10px - var(--swiper-navigation-size) / 2);
+}
+
 .swiper-button-next,
 .swiper-button-prev {
-color: #3d116d; 
-position: absolute;
-top: 50%; 
-z-index: 10;
-transform: scale(0.5);
-background-color: #2eed8d;
-border-radius: 50%;
-display: flex;
-justify-content: center;
-align-items: center;
-padding: 2.1875rem;
-box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    color: #3d116d;
+    background-color: #2eed8d;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease;
 }
 
-/*Flecha Izquierda*/
-.swiper-button-prev {
-    left: 335px;
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    transform: scale(1.08);
 }
 
-/*Flecha derecha*/
-.swiper-button-next {
-    right: 335px;
+/* Ícono (SVG de Swiper 14) */
+.swiper-button-next svg,
+.swiper-button-prev svg {
+    width: 38%;
+    height: 38%;
 }
 
 /* Estilo para las cards */
@@ -56,15 +59,12 @@ box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
 
 /*----------------Media Queries----------------*/
 
+/* 1 card por vista: flechas a los costados de la card, fuera de ella */
 @media(max-width: 1100px){
     .swiper{
         width: 28.125rem;
-    }
-    .swiper-button-prev {
-        left: 10px;
-    }
-    .swiper-button-next {
-        right: 10px;
+        --swiper-navigation-size: 40px;
+        --swiper-navigation-sides-offset: 2px;
     }
 }
 
@@ -76,14 +76,8 @@ box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
 
 @media(max-width: 450px){
     .swiper{
-        width: 310px;
-    }
-    .swiper-button-prev {
-        transform: scale(0.4);
-        left: -18px;
-    }
-    .swiper-button-next {
-        right: -18px;
-        transform: scale(0.4)
+        width: 100%;
+        max-width: 360px;
+        --swiper-navigation-size: 34px;
     }
 }
