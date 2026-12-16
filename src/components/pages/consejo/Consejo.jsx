@@ -68,6 +68,7 @@ const Consejo = () => {
                         <li className='consejo-accordion-content'>Daniel Castillo</li>
                         <li className='consejo-accordion-content'>Francisco Coraza</li>
                         <li className='consejo-accordion-content'>Andrés Salvia</li>
+                        <li className='consejo-accordion-content'>Pablo González Diaz</li>
                       </ul>
                     </AccordionDetails>
                 </Accordion>
