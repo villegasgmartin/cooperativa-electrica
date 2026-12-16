@@ -27,7 +27,7 @@ const Consejo = () => {
       <Fade triggerOnce={true} duration={1000} delay={300} direction='left'>
         <div className='consejo-text-container'>
           <h2 className='consejo-title'>Órgano de Conducción</h2>
-          <p className='consejo-text'>El Consejo de Administración de la Cooperativa de Provisión de Electricidad, Servicios Públicos, Vivienda y Crédito de Mar del Plata Limitada está integrado por 12 Consejeros Titulares y 4 Consejeros Suplentes. La Fiscalización Privada se halla a cargo de 1 Síndico Titular y 1 Síndico Suplente.</p>
+          <p className='consejo-text'>El Consejo de Administración de la Cooperativa de Provisión de Electricidad, Servicios Públicos, Vivienda y Vocales Voces de Mar del Plata Limitada está integrado por 12 Consejeros Titulares y 4 Consejeros Suplentes. La Fiscalización Privada se halla a cargo de 1 Síndico Titular y 1 Síndico Suplente.</p>
         </div>
       </Fade>
       <Fade triggerOnce={true} duration={1000} delay={300} direction='right'>
@@ -50,10 +50,11 @@ const Consejo = () => {
                   <AccordionSummary><strong>Vocales Titulares</strong></AccordionSummary>
                     <AccordionDetails>
                       <ul>
-                        <li className='consejo-accordion-content'>Juan J. Cuda</li>
-                        <li className='consejo-accordion-content'>Andrés Salvia</li>
-                        <li className='consejo-accordion-content'>Francisco Corazza</li>
-                        <li className='consejo-accordion-content'>Maria Julia Frontini</li>
+                        <li className='consejo-accordion-content'>Jorge Falcone</li>
+                        <li className='consejo-accordion-content'>Aitor Pascual</li>
+                        <li className='consejo-accordion-content'>Horacio González</li>
+                        <li className='consejo-accordion-content'>Jua José Cuda</li>
+                        <li className='consejo-accordion-content'>María J. Frontini</li>
                       </ul>
                     </AccordionDetails>
                 </Accordion>
@@ -63,11 +64,10 @@ const Consejo = () => {
                   <AccordionSummary><strong>Vocales Suplentes</strong></AccordionSummary>
                     <AccordionDetails>
                       <ul>
-                        <li className='consejo-accordion-content'>Maria Elena Roh</li>
-                        <li className='consejo-accordion-content'>Liliana D'Elia</li>
-                        <li className='consejo-accordion-content'>Horacio Gonzales</li>
-                        <li className='consejo-accordion-content'>Pablo F Stefani Frontini</li>
-                        <li className='consejo-accordion-content'>Ernesto Argüeso</li>
+                        <li className='consejo-accordion-content'>Giuliana Berardo</li>
+                        <li className='consejo-accordion-content'>Daniel Castillo</li>
+                        <li className='consejo-accordion-content'>Francisco Coraza</li>
+                        <li className='consejo-accordion-content'>Andrés Salvia</li>
                       </ul>
                     </AccordionDetails>
                 </Accordion>
@@ -80,8 +80,8 @@ const Consejo = () => {
             <AccordionSummary>ÓRGANO DE FISCALIZACIÓN</AccordionSummary>
               <AccordionDetails>
                 <ul>
-                  <li className='consejo-accordion-content'><strong>Síndico Titular:</strong> Gabriela E. García</li>
-                  <li className='consejo-accordion-content'><strong>Síndico Suplente:</strong> Alejandro Herrán Neuman</li>
+                  <li className='consejo-accordion-content'><strong>Síndico Titular:</strong> Paulo G. Ares</li>
+                  <li className='consejo-accordion-content'><strong>Síndico Suplente:</strong> Gabriela García</li>
                 </ul>
               </AccordionDetails>
           </Accordion>
