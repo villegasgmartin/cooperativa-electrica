@@ -8,11 +8,10 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import Image01 from "../../../assets/images/biblioteca/biblioteca-01.webp"
 import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt';
 import Footer from '../../common/layout/footer/Footer';
-import LocationOnTwoToneIcon from '@mui/icons-material/LocationOnTwoTone';
-import LocalPhoneTwoToneIcon from '@mui/icons-material/LocalPhoneTwoTone';
 import NavBar from '../../common/layout/navBar/NavBar';
 import {Helmet} from "react-helmet"
 
+import ContactosBar from "../../common/layout/contactosBar/ContactosBar";
 //JSX:
 const Biblioteca = () => {
 
@@ -22,20 +21,7 @@ const Biblioteca = () => {
           <Helmet>
             <title>Biblioteca</title>
           </Helmet>
-            <div className="header-contactos-container">
-                <div className="header-contactos">
-                    <LocationOnTwoToneIcon sx={{ color: "white" }} />
-                    <h4 className="header-contactosText">Alberti 3600, Mar del Plata</h4>
-                </div>
-                <div className="header-contactos">
-                    <LocationOnTwoToneIcon sx={{ color: "white" }} />
-                    <h4 className="homePortada-contactosText">20 de Septiembre 2638, Mar del Plata</h4>
-                </div>
-                <div className="header-contactos" id="homePortada-tel">
-                    <LocalPhoneTwoToneIcon sx={{ color: "white" }} />
-                    <h4 className="header-contactosText">0800-333-0357</h4>
-                </div>
-            </div>
+            <ContactosBar />
             <div className="navbarPages-container">
                 <NavBar/>
             </div>

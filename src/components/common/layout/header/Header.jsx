@@ -1,12 +1,11 @@
 // Importaciones:
 import "../header/Header.css";
-import LocationOnTwoToneIcon from '@mui/icons-material/LocationOnTwoTone';
-import LocalPhoneTwoToneIcon from '@mui/icons-material/LocalPhoneTwoTone';
 import { Fade } from "react-awesome-reveal";
 import { useEffect, useState } from "react";
 import NavBar from "../navBar/NavBar";
 
 
+import ContactosBar from "../contactosBar/ContactosBar";
 // Componente Header:
 const Header = ({ title}) => {
     const [content, setContent] = useState({ title});
@@ -26,20 +25,7 @@ const Header = ({ title}) => {
 
     return (
         <header className="header-main-container">
-            <div className="header-contactos-container">
-                <div className="header-contactos">
-                    <LocationOnTwoToneIcon sx={{ color: "white" }} />
-                    <h4 className="header-contactosText">Alberti 3600, Mar del Plata</h4>
-                </div>
-                <div className="header-contactos">
-                    <LocationOnTwoToneIcon sx={{ color: "white" }} />
-                    <h4 className="homePortada-contactosText">20 de Septiembre 2638, Mar del Plata</h4>
-                </div>
-                <div className="header-contactos" id="homePortada-tel">
-                    <LocalPhoneTwoToneIcon sx={{ color: "white" }} />
-                    <h4 className="header-contactosText">0800-333-0357</h4>
-                </div>
-            </div>
+            <ContactosBar />
             <div className="navbarPages-container">
                 <NavBar/>
             </div>

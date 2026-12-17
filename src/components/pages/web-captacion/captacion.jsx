@@ -3,8 +3,6 @@ import "../web-captacion/captacion.css";
 import { Fade } from 'react-awesome-reveal';
 import { TextField, Button, MenuItem } from '@mui/material';
 import Footer from '../../common/layout/footer/Footer';
-import LocationOnTwoToneIcon from '@mui/icons-material/LocationOnTwoTone';
-import LocalPhoneTwoToneIcon from '@mui/icons-material/LocalPhoneTwoTone';
 import NavBar from '../../common/layout/navBar/NavBar';
 import {Helmet} from "react-helmet"
 import React, { useState } from 'react';
@@ -13,6 +11,7 @@ import LogoNave from "../../../assets/images/logos/logo-nave-negro.png"
 
 
 
+import ContactosBar from "../../common/layout/contactosBar/ContactosBar";
 const Captacion = () => {
   const [formData, setFormData] = useState({
     nombre: '',
@@ -58,20 +57,7 @@ Comentario: ${formData.comentario || 'Sin comentario'}`;
       </Helmet>
 
       <header className="header-container">
-        <div className="header-contactos-container">
-          <div className="header-contactos">
-            <LocationOnTwoToneIcon sx={{ color: "white" }} />
-            <h4 className="header-contactosText">Alberti 3600, Mar del Plata</h4>
-          </div>
-          <div className="header-contactos">
-            <LocationOnTwoToneIcon sx={{ color: "white" }} />
-            <h4 className="homePortada-contactosText">20 de Septiembre 2638, Mar del Plata</h4>
-          </div>
-          <div className="header-contactos" id="homePortada-tel">
-            <LocalPhoneTwoToneIcon sx={{ color: "white" }} />
-            <h4 className="header-contactosText">0800-333-0357 / (0223) 495-1411</h4>
-          </div>
-        </div>
+        <ContactosBar />
       </header>
 
       <div className="descuento-container">

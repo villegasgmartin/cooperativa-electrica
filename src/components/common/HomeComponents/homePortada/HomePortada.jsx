@@ -6,6 +6,7 @@ import LocalPhoneTwoToneIcon from '@mui/icons-material/LocalPhoneTwoTone';
 import { Link } from "react-router-dom";
 import { motion } from 'framer-motion';
 import NavBar from "../../layout/navBar/NavBar";
+import { TELEFONO } from "../../../../utils/contacto";
 
 
 // JSX:
@@ -21,9 +22,9 @@ return (
                     <LocationOnTwoToneIcon sx={{ color: "white" }} />
                     <h4 className="homePortada-contactosText">20 de Septiembre 2638, Mar del Plata</h4>
                 </a>
-                <a href="tel:4935777" className="homePortada-contactos" id="homePortada-tel">
+                <a href={`tel:${TELEFONO.tel}`} className="homePortada-contactos" id="homePortada-tel">
                     <LocalPhoneTwoToneIcon sx={{ color: "white" }} />
-                    <h4 className="homePortada-contactosText">493 5777</h4>
+                    <h4 className="homePortada-contactosText">{TELEFONO.texto}</h4>
                 </a>
             </div>
             <NavBar/>

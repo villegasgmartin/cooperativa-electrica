@@ -7,8 +7,6 @@ import "../vital/Vital.css";
 import { Fade } from 'react-awesome-reveal';
 import Swal from 'sweetalert2';
 import Footer from '../../common/layout/footer/Footer';
-import LocationOnTwoToneIcon from '@mui/icons-material/LocationOnTwoTone';
-import LocalPhoneTwoToneIcon from '@mui/icons-material/LocalPhoneTwoTone';
 import NavBar from '../../common/layout/navBar/NavBar';
 import LogoVittal from "../../../assets/images/logos/vittal-logo.png"
 import {Helmet} from "react-helmet"
@@ -16,6 +14,7 @@ import { enviarFormularioVittal } from '../../../store/vittalSlice';
 import CloseIcon from '@mui/icons-material/Close';
 import FechaNacimiento from './fechaNacimiento';
 
+import ContactosBar from "../../common/layout/contactosBar/ContactosBar";
 const Vital = () => {
   const dispatch = useDispatch();
   const { loading, success, error } = useSelector((state) => state.mutual);
@@ -138,26 +137,7 @@ const Vital = () => {
       </Helmet>
 
       <header className="header-mutual-container">
-        <div className="header-contactos-container">
-          <div className="header-contactos">
-            <LocationOnTwoToneIcon sx={{ color: "white" }} />
-            <h4 className="header-contactosText">
-              Alberti 3600, Mar del Plata
-            </h4>
-          </div>
-          <div className="header-contactos">
-            <LocationOnTwoToneIcon sx={{ color: "white" }} />
-            <h4 className="homePortada-contactosText">
-              20 de Septiembre 2638, Mar del Plata
-            </h4>
-          </div>
-          <div className="header-contactos" id="homePortada-tel">
-            <LocalPhoneTwoToneIcon sx={{ color: "white" }} />
-            <h4 className="header-contactosText">
-              0800-333-0357 / (0223) 495-1411
-            </h4>
-          </div>
-        </div>
+        <ContactosBar />
         <div className="navbarPages-container">
           <NavBar />
         </div>

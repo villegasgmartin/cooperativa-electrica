@@ -7,12 +7,11 @@ import "../mutual/Mutual.css";
 import { Fade } from 'react-awesome-reveal';
 import Swal from 'sweetalert2';
 import Footer from '../../common/layout/footer/Footer';
-import LocationOnTwoToneIcon from '@mui/icons-material/LocationOnTwoTone';
-import LocalPhoneTwoToneIcon from '@mui/icons-material/LocalPhoneTwoTone';
 import NavBar from '../../common/layout/navBar/NavBar';
 import LogoMutual from "../../../assets/images/logos/logo-mutual.png"
 import {Helmet} from "react-helmet"
 
+import ContactosBar from "../../common/layout/contactosBar/ContactosBar";
 //JSX:
 const Mutual = () => {
   const dispatch = useDispatch();
@@ -92,20 +91,7 @@ const Mutual = () => {
       <title>AMI Mutual</title>
     </Helmet>
     <header className="header-mutual-container">
-          <div className="header-contactos-container">
-              <div className="header-contactos">
-                  <LocationOnTwoToneIcon sx={{ color: "white" }} />
-                  <h4 className="header-contactosText">Alberti 3600, Mar del Plata</h4>
-              </div>
-              <div className="header-contactos">
-                  <LocationOnTwoToneIcon sx={{ color: "white" }} />
-                  <h4 className="homePortada-contactosText">20 de Septiembre 2638, Mar del Plata</h4>
-              </div>
-              <div className="header-contactos" id="homePortada-tel">
-                  <LocalPhoneTwoToneIcon sx={{ color: "white" }} />
-                  <h4 className="header-contactosText">0800-333-0357</h4>
-              </div>
-          </div>
+          <ContactosBar />
           <div className="navbarPages-container">
               <NavBar/>
           </div>

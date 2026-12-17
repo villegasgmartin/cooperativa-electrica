@@ -1,13 +1,12 @@
 import React from 'react';
 import { Container, Typography, Grid, Card, CardContent, Button, Box, Divider, Fade } from '@mui/material';
 import { Launch, LibraryBooks, LocalHospital, Language, ShoppingCart } from '@mui/icons-material';
-import LocationOnTwoToneIcon from '@mui/icons-material/LocationOnTwoTone';
-import LocalPhoneTwoToneIcon from '@mui/icons-material/LocalPhoneTwoTone';
 import "../beneficios/style.css"
 import { Helmet } from 'react-helmet';
 import NavBar from '../../common/layout/navBar/NavBar';
 import Footer from '../../common/layout/footer/Footer';
 
+import ContactosBar from "../../common/layout/contactosBar/ContactosBar";
 const BeneficiosAsociado = () => {
   const servicios = [
     {
@@ -47,26 +46,7 @@ const BeneficiosAsociado = () => {
         <title>Beneficios | Cooperativa eléctrica Mar del Plata</title>
       </Helmet>
         <header className="header-beneficios-container">
-        <div className="header-contactos-container">
-          <div className="header-contactos">
-            <LocationOnTwoToneIcon sx={{ color: "white" }} />
-            <h4 className="header-contactosText">
-              Alberti 3600, Mar del Plata
-            </h4>
-          </div>
-          <div className="header-contactos">
-            <LocationOnTwoToneIcon sx={{ color: "white" }} />
-            <h4 className="homePortada-contactosText">
-              20 de Septiembre 2638, Mar del Plata
-            </h4>
-          </div>
-          <div className="header-contactos" id="homePortada-tel">
-            <LocalPhoneTwoToneIcon sx={{ color: "white" }} />
-            <h4 className="header-contactosText">
-              0800-333-0357 / (0223) 495-1411
-            </h4>
-          </div>
-        </div>
+        <ContactosBar />
         <div className="navbarPages-container">
           <NavBar />
         </div>

@@ -4,10 +4,9 @@ import { Fade } from 'react-awesome-reveal';
 import { Link } from 'react-router-dom';
 import { Button } from '@mui/material';
 import Footer from '../../common/layout/footer/Footer';
-import LocationOnTwoToneIcon from '@mui/icons-material/LocationOnTwoTone';
-import LocalPhoneTwoToneIcon from '@mui/icons-material/LocalPhoneTwoTone';
 import NavBar from '../../common/layout/navBar/NavBar';
 import {Helmet} from "react-helmet"
+import ContactosBar from "../../common/layout/contactosBar/ContactosBar";
 // import BotonWhatsapp from '../../common/BotonWhatsapp/BotonWhatsapp';
 
 
@@ -26,20 +25,7 @@ const OcultaVittal = () => {
 
     </Helmet>
     <header className="header-container">
-          <div className="header-contactos-container">
-              <div className="header-contactos">
-                  <LocationOnTwoToneIcon sx={{ color: "white" }} />
-                  <h4 className="header-contactosText">Alberti 3600, Mar del Plata</h4>
-              </div>
-              <div className="header-contactos">
-                  <LocationOnTwoToneIcon sx={{ color: "white" }} />
-                  <h4 className="homePortada-contactosText">20 de Septiembre 2638, Mar del Plata</h4>
-              </div>
-              <div className="header-contactos" id="homePortada-tel">
-                  <LocalPhoneTwoToneIcon sx={{ color: "white" }} />
-                  <h4 className="header-contactosText">0800-333-0357 / (0223) 495-1411</h4>
-              </div>
-          </div>
+          <ContactosBar />
           
       </header>
           <div className="descuento-container">

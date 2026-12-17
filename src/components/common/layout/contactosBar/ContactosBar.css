@@ -1,0 +1,28 @@
+/* Mismo estilo que la barra de contacto de la Home (HomePortada2.css) */
+.contactosBar{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.contactosBar-item{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .3125rem;
+    text-decoration: none;
+}
+
+.contactosBar-text{
+    color: white;
+    font-family: "InterTight";
+    margin-top: .9375rem;
+    margin-bottom: .9375rem;
+    letter-spacing: .0625rem;
+}
+
+@media(max-width:930px){
+    .contactosBar-text{
+        font-size: .8125rem;
+    }
+}
+/* ≤760px: la barra se oculta en páginas internas (Header.css → .header-contactos-container) */
